@@ -622,6 +622,10 @@ class TestOmdict(unittest.TestCase):
             reversed = list(init.items())[::-1]
             assert omdict(init).reverse().allitems() == reversed
 
+            omd, fresh = omdict(init).reverse(), omdict(reversed)
+            assert omd.keys() == fresh.keys()
+            assert omd.items() == fresh.items()
+
     def test_eq(self):
         for init in self.inits:
             d, omd = dict(init), omdict(init)

@@ -766,10 +766,7 @@ class omdict(MutableMapping):
 
         Returns: <self>.
         """
-        for key in six.iterkeys(self._map):
-            self._map[key].reverse()
-        self._items.reverse()
-        return self
+        return self.load(self.allitems()[::-1])
 
     def __eq__(self, other):
         if callable_attr(other, 'iterallitems'):
